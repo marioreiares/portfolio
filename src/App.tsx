@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Reveal, Section } from './ui'
 import { band, btn, btnGo, card, ease, eyebrow, tag } from './styles'
+import { certificateFileUrl, certificates } from './certificates'
 import { aboutNotes, education, experience, languages, monoLogos, profile, projects, since, skills, softSkills } from './data'
 
 type Day = { date: string; count: number; level: number }
@@ -224,7 +225,27 @@ export default function App() {
       </div>
     </Section>
 
-    <Section id="github" eyebrow="GitHub" title="Mi actividad" tint={`${band} bg-line/10`}>
+    <Section id="certificates" eyebrow="Certificados" title="Cursos y certificaciones" tint={`${band} bg-line/10`}>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(18rem,100%),1fr))] gap-6">
+        {certificates.map(c => (
+          <li key={c.title + c.issuer} className={`${card} flex flex-col`}>
+            <div className="flex items-start justify-between gap-3">
+              <p className={eyebrow}>{[c.issuer, c.date].filter(Boolean).join(' · ')}</p>
+              {c.inProgress && <span className="shrink-0 rounded-full border-2 border-line bg-accent px-3 py-0.5 text-xs font-bold text-accent-ink">En curso</span>}
+            </div>
+            <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight">{c.title}</h3>
+            {(c.url || c.file) && (
+              <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                {c.url && <a className={`${btn} !px-4 !py-1 text-sm`} href={c.url} target="_blank" rel="noreferrer">{c.inProgress ? 'Ver curso' : 'Ver credencial'} ↗</a>}
+                {c.file && <a className={`${btn} !px-4 !py-1 text-sm`} href={certificateFileUrl(c.file)} target="_blank" rel="noreferrer">Ver diploma ↗</a>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="github" eyebrow="GitHub" title="Mi actividad" tint={`${band} bg-surface`}>
       <div className={card}>
         <Contributions {...gh} />
         <a className="font-medium" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">@{profile.github} →</a>
