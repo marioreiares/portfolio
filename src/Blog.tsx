@@ -5,6 +5,7 @@ import rehypeHighlight from 'rehype-highlight'
 import { Link, Navigate, useParams } from 'react-router'
 import { Section } from './ui'
 import { btn, card, eyebrow, tag } from './styles'
+import { profile } from './data'
 import { formatDate, getPost, posts, type Post } from './posts'
 
 function useTitle(title: string) {
@@ -28,6 +29,21 @@ function Cover({ post, n, className = '' }: { post: Post; n: number; className?:
 
 const more = <span className="ml-auto font-medium"><span className="inline-block transition-transform duration-200 group-hover:translate-x-1">Leer →</span></span>
 
+// Autor de todas las entradas: el dueño del portfolio (usuario de GitHub + foto de perfil)
+function Byline({ link = false }: { link?: boolean }) {
+  const cls = 'mb-2 flex w-fit items-center gap-2 text-sm text-ink no-underline'
+  const who = (
+    <>
+      <img src="/avatar.png" alt="" width={24} height={24} className="size-6 rounded-full border-[1.5px] border-line object-cover" />
+      <span className="font-medium">@{profile.github}</span>
+    </>
+  )
+  // En el listado la tarjeta entera ya es un enlace, así que ahí no se anida otro
+  return link
+    ? <a href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" className={`${cls} hover:underline`}>{who}</a>
+    : <div className={cls}>{who}</div>
+}
+
 export function BlogList() {
   useTitle('Blog — Mario López')
   const [first, ...rest] = posts
@@ -45,6 +61,7 @@ export function BlogList() {
           <Cover post={first} n={posts.length} className="aspect-[16/10] border-b-2 border-line md:aspect-auto md:min-h-80 md:border-b-0 md:border-r-2" />
           <div className="flex flex-col p-6 sm:p-8">
             <span className="mb-4 w-fit rounded-full border-2 border-line bg-accent px-3 py-0.5 text-xs font-bold text-accent-ink">Última entrada</span>
+            <Byline />
             <p className={eyebrow}>{formatDate(first.date)} · {first.minutes} min de lectura</p>
             <h3 className="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{first.title}</h3>
             {first.description && <p className="mt-3 text-muted">{first.description}</p>}
@@ -61,6 +78,7 @@ export function BlogList() {
           <Link key={p.slug} to={`/blog/${p.slug}`} className={`${card} group flex flex-col overflow-hidden !p-0 no-underline`}>
             <Cover post={p} n={posts.length - 1 - i} className="aspect-[16/9] border-b-2 border-line" />
             <div className="flex flex-1 flex-col p-5">
+              <Byline />
               <p className={eyebrow}>{formatDate(p.date)} · {p.minutes} min</p>
               <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight">{p.title}</h3>
               {p.description && <p className="mt-2 line-clamp-3 text-muted">{p.description}</p>}
@@ -84,6 +102,7 @@ export function BlogPost() {
   return (
     <article id="top" className="mx-auto max-w-2xl px-5 pb-24 pt-28 sm:pt-36">
       <Link to="/blog" className={`${btn} mb-10 !px-4 !py-1 text-sm`}>← Todas las entradas</Link>
+      <Byline link />
       <p className={eyebrow}>{formatDate(post.date)} · {post.minutes} min de lectura</p>
       <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tighter sm:text-6xl">{post.title}</h1>
       {post.tags.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{post.tags.map(t => <li className={tag} key={t}>{t}</li>)}</ul>}

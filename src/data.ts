@@ -5,7 +5,7 @@ export const profile = {
   role: 'Desarrollador Full Stack',
   tagline: 'Construyo aplicaciones web con React y Node.js, con código limpio y una interfaz cuidada.',
   email: 'ml.delarosa@outlook.es',
-  github: 'mariopxz',
+  github: 'marioreiares',
   linkedin: 'https://www.linkedin.com/in/mariopxz/',
   about:
     'Soy desarrollador full stack de Terrassa. Construyo aplicaciones web con React, Node.js y MySQL, y me gusta que funcionen bien y se vean mejor.',
@@ -88,7 +88,7 @@ export const projects: { title: string; kind: string; year: string; tag: string;
     desc: 'Plataforma tipo «link in bio» personalizable que centraliza todos tus enlaces personales o profesionales en una sola página.',
     stack: ['React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express', 'MySQL'],
     image: '/work/mochi.png',
-    code: 'https://github.com/mariopxz/mochi',
+    code: `https://github.com/${profile.github}/mochi`,
     demo: 'https://mochiapp.es',
   },
   {
@@ -99,7 +99,7 @@ export const projects: { title: string; kind: string; year: string; tag: string;
     desc: 'Aplicación web responsive para generar contraseñas seguras, con longitud y complejidad personalizables.',
     stack: ['React', 'Tailwind CSS', 'TypeScript', 'Vite'],
     image: '/work/passy.png',
-    code: 'https://github.com/mariopxz/passy',
+    code: `https://github.com/${profile.github}/passy`,
     demo: 'https://passy-one.vercel.app/',
   },
   {
@@ -110,7 +110,7 @@ export const projects: { title: string; kind: string; year: string; tag: string;
     desc: 'Tema para Visual Studio Code basado en Vesper de raunofreiberg, con más color y algo más de estilo.',
     stack: ['VS Code', 'JSON'],
     image: '/work/gesper.svg',
-    code: 'https://github.com/mariopxz/gesper-theme',
+    code: `https://github.com/${profile.github}/gesper-theme`,
   },
 ]
 
