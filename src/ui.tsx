@@ -158,7 +158,9 @@ export function Layout() {
 
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-line bg-bg">
         <div className="flex items-center gap-3 px-5 py-2 sm:px-12">
-          <Anchor id="top" className="mr-auto grid size-8 place-items-center rounded-lg border-2 border-line bg-accent text-xs font-bold text-accent-ink no-underline">ML</Anchor>
+          <Anchor id="top" className="mr-auto block size-8 overflow-hidden rounded-lg border-2 border-line no-underline">
+            <img src="/avatar.png" alt="Inicio" width={32} height={32} className="size-full object-cover" />
+          </Anchor>
           <nav aria-label="Principal" className="mr-2 hidden gap-5 text-[13px] text-muted lg:flex">
             {links.filter(([id]) => id !== 'contact').map(([id, label]) => (
               <Anchor key={id} id={id} className="py-1 no-underline hover:text-ink hover:underline">{label}</Anchor>
