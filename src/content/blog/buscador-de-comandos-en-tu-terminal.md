@@ -1,4 +1,9 @@
-# Cómo crear tu propio buscador de comandos en la terminal con fzf y Zsh
+---
+title: Cómo crear tu propio buscador de comandos en la terminal con fzf y Zsh
+date: 2026-12-05
+description: Guarda tus comandos favoritos con categoría y descripción, y encuéntralos al instante con cmds o con un atajo de teclado. Una guía paso a paso con fzf y Zsh.
+tags: [terminal, zsh]
+---
  
 ¿Cuántas veces has buscado en Google ese comando de Git que ya habías usado? ¿O te has puesto a darle a la flecha hacia arriba hasta encontrar aquel script que lanzaste la semana pasada?
  
