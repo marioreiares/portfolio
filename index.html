@@ -15,6 +15,8 @@
       document.documentElement.dataset.theme =
         localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     </script>
+    <!-- Analíticas (Umami): solo cuenta visitas en el dominio publicado -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0ee78588-aa20-4dc9-8472-2e2bc88b5058" data-domains="marioreiares.com,www.marioreiares.com"></script>
   </head>
   <body>
     <div id="root"></div>
